@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diego Alves de Oliveira - ID: 78952 | Student Login</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      margin:0;
+      padding:0;
+    }
+
+    h1{
+      text-align: center;
+      margin-top: 40px;
+      color: #333;
+    }
+
+    .label-above{
+      max-width: 480px;
+      margin: 40px auto;
+      padding: 32px;
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .form-group{
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    .form-group input {
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .error-text {
+      margin-top: 6px;
+      font-size: 0.875rem;
+      color: #dc3545;
+      display: none;
+    }
+
+    button[type="submit"] {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fff;
+      background-color: #007BFF;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+  </style>
+
+</head>
+<body>
+
+<h1>Student Login</h1>
+
+<form id="loginForm" class="label-above">
+  <div class="form-group">
+    <label for="firstName">First Name</label>
+    <input type="text" id="firstName" name="firstName" placeholder="e.g. Diego">
+    <span id="firstNameError" class="error-text">First name is required.</span>
+  </div>
+
+  <div class="form-group">
+    <label for="lastName">Last Name</label>
+    <input type="text" id="lastName" name="lastName" placeholder="e.g. Oliveira">
+    <span id="lastNameError" class="error-text">Last name is required.</span>
+  </div>
+
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="diego@diego.com">
+    <span id="emailError" class="error-text">Email is required or email valid</span>
+  </div>
+
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password">
+    <span id="passwordError" class="error-text">Password must be at least 8 characters.</span>
+  </div>
+
+  <div class="form-group">
+    <label for="studentId">Student ID</label>
+    <input type="number" id="studentId" name="studentId" placeholder="e.g. 12345">
+    <span id="studentIdError" class="error-text">the ID must be five characters</span>
+  </div>
+
+
+  <button type="submit">Submit</button>
+</form>
+
+<p id="successMessage" style="display:none;">Login successful! Welcome.</p>
+
+<script>
+
+  // Get the form and success message elements
+  const loginForm = document.getElementById("loginForm");
+  const successMessage = document.getElementById("successMessage");
+
+  // Handle the form submit event
+  loginForm.addEventListener("submit", e => {
+
+
+    e.preventDefault();
+
+
+    const firstName = document.getElementById("firstName").value.trim();
+    const lastName  = document.getElementById("lastName").value.trim();
+    const email     = document.getElementById("email").value.trim();
+    const password  = document.getElementById("password").value.trim();
+    const studentId = document.getElementById("studentId").value.trim();
+
+
+    let isValid = true;
+
+
+    if (firstName === "") {
+      document.getElementById("firstNameError").style.display = "block";
+      isValid = false;
+    } else {
+      document.getElementById("firstNameError").style.display = "none";
+    }
+
+    if (lastName === ""){
+      document.getElementById("lastNameError").style.display = "block";
+      isValid = false;
+    }else{
+      document.getElementById("lastNameError").style.display = "none";
+    }
+
+    if (email === ""){
+      document.getElementById("emailError").style.display = "block";
+      isValid = false;
+    }else{
+      document.getElementById("emailError").style.display = "none";
+    }
+
+    if (password.length < 8) {
+      document.getElementById("passwordError").style.display = "block";
+      isValid = false;
+    } else {
+      document.getElementById("passwordError").style.display = "none";
+    }
+
+    if (isValid) {
+      loginForm.reset();
+      loginForm.style.display = "none";
+      successMessage.style.display = "block";
+    }
+
+  });
+
+</script>
+
+
+</body>
+</html>
